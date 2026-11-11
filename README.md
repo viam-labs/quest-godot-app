@@ -1,5 +1,3 @@
-# quest-godot-app
-
 A small Godot app for the Meta Quest 3 that streams the controllers' poses and
 button state over USB. It is the headset half of Quest teleoperation for Viam:
 the [quest Viam module](https://github.com/viam-labs/quest) receives the stream
@@ -8,6 +6,8 @@ on the robot and exposes it as a pose tracker and input controllers.
 The app knows nothing about robots. It shows the room through passthrough, draws
 a blue marker on the left controller and an orange one on the right, and sends
 raw controller state.
+
+<img width="1000" alt="51a9b02d1f8d4eeeafeba4b401f792b4" src="https://github.com/user-attachments/assets/fb2fd5e3-8751-47e5-a86a-b78af8cc0971" />
 
 ## What it sends
 
