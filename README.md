@@ -28,13 +28,13 @@ One JSON line per rendered frame (about 72 a second) over TCP to
 |---|---|
 | `t_ms` | Milliseconds since the app started. |
 | `tracked` | Whether the headset currently tracks this controller. Ignore the pose when false. |
-| `pos` | Position in metres relative to the play-space origin, in OpenXR axes: X right, Y up, Z towards the user. |
+| `pos` | Position in meters relative to the play-space origin, in OpenXR axes: X right, Y up, Z towards the user. |
 | `quat` | Orientation as a quaternion: x, y, z, w. |
 | `trigger`, `grip` | Index trigger and side grip, 0 to 1. |
 | `stick` | Thumbstick x and y, -1 to 1. |
 | `ax`, `by`, `menu` | A/X, B/Y and menu buttons. |
 
-Values are sent raw. Converting to millimetres and Viam's axes is the module's job.
+Values are sent raw. Converting to millimeters and Viam's axes is the module's job.
 
 If nothing is listening, the app retries the connection once a second.
 

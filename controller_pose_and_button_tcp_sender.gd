@@ -33,7 +33,7 @@ func _process(delta: float) -> void:
 	var msg := {"t_ms": Time.get_ticks_msec()}
 	for hand in hands:
 		var c: XRController3D = hands[hand]
-		# Metres, relative to XROrigin3D, OpenXR axes (Y up). The receiver converts.
+		# Meters, relative to XROrigin3D, OpenXR axes (Y up). The receiver converts.
 		var p := c.position
 		var q := c.quaternion
 		var stick := c.get_vector2("primary")
