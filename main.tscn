@@ -9,6 +9,17 @@
 
 [sub_resource type="Compositor" id="Compositor_0shpo"]
 
+[sub_resource type="BoxMesh" id="BoxMesh_controller_marker"]
+size = Vector3(0.04, 0.04, 0.12)
+
+[sub_resource type="StandardMaterial3D" id="Material_left_marker"]
+shading_mode = 0
+albedo_color = Color(0.2, 0.5, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="Material_right_marker"]
+shading_mode = 0
+albedo_color = Color(1, 0.55, 0.1, 1)
+
 [node name="Main" type="Node3D" unique_id=1005755912]
 script = ExtResource("1_ig7tw")
 
@@ -22,9 +33,17 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 1, -0.5)
 tracker = &"left_hand"
 
+[node name="LeftControllerMarker" type="MeshInstance3D" parent="XROrigin3D/LeftHand"]
+mesh = SubResource("BoxMesh_controller_marker")
+surface_material_override/0 = SubResource("Material_left_marker")
+
 [node name="RightHand" type="XRController3D" parent="XROrigin3D" unique_id=1479040107]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1, -0.5)
 tracker = &"right_hand"
+
+[node name="RightControllerMarker" type="MeshInstance3D" parent="XROrigin3D/RightHand"]
+mesh = SubResource("BoxMesh_controller_marker")
+surface_material_override/0 = SubResource("Material_right_marker")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1653355104]
 
