@@ -1,12 +1,12 @@
 extends XROrigin3D
 ## Attached to the XROrigin3D node, so the hands are direct children.
-## Sends both controllers' pose and button state as one JSON line per tick
+## Sends both controllers' pose and button state as one JSON line per rendered
+## frame (72 or 90 a second on a Quest), since poses only update once a frame,
 ## over TCP. Over USB-C the port is bridged with `adb reverse tcp:9001 tcp:9001`,
 ## so the app connects to localhost and the robot's module listens.
 
 @export var host := "127.0.0.1"
 @export var port := 9001
-@export var send_hz := 60.0
 
 @onready var hands := {
 	"left": $LeftHand,
@@ -14,7 +14,6 @@ extends XROrigin3D
 }
 
 var tcp := StreamPeerTCP.new()
-var since_send := 0.0
 var since_connect_attempt := 1.0
 
 func _process(delta: float) -> void:
@@ -30,11 +29,6 @@ func _process(delta: float) -> void:
 		return
 	if status != StreamPeerTCP.STATUS_CONNECTED:
 		return
-
-	since_send += delta
-	if since_send < 1.0 / send_hz:
-		return
-	since_send = 0.0
 
 	var msg := {"t_ms": Time.get_ticks_msec()}
 	for hand in hands:
