@@ -1,11 +1,11 @@
 extends XROrigin3D
 ## Attached to the XROrigin3D node, so the hands are direct children.
 ## Sends both controllers' pose and button state as one JSON line per tick
-## over TCP. Over USB-C the port is bridged with `adb reverse tcp:9000 tcp:9000`,
+## over TCP. Over USB-C the port is bridged with `adb reverse tcp:9001 tcp:9001`,
 ## so the app connects to localhost and the robot's module listens.
 
 @export var host := "127.0.0.1"
-@export var port := 9000
+@export var port := 9001
 @export var send_hz := 60.0
 
 @onready var hands := {
