@@ -10,7 +10,7 @@
 [sub_resource type="Compositor" id="Compositor_0shpo"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_controller_marker"]
-size = Vector3(0.04, 0.04, 0.12)
+size = Vector3(0.02, 0.02, 0.02)
 
 [sub_resource type="StandardMaterial3D" id="Material_left_marker"]
 shading_mode = 0
@@ -37,6 +37,15 @@ tracker = &"left_hand"
 mesh = SubResource("BoxMesh_controller_marker")
 surface_material_override/0 = SubResource("Material_left_marker")
 
+[node name="LeftHandLabel" type="Label3D" parent="XROrigin3D/LeftHand"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 0)
+pixel_size = 0.0005
+billboard = 1
+modulate = Color(0, 0, 0, 1)
+text = "LEFT"
+font_size = 40
+outline_size = 0
+
 [node name="RightHand" type="XRController3D" parent="XROrigin3D" unique_id=1479040107]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1, -0.5)
 tracker = &"right_hand"
@@ -44,6 +53,15 @@ tracker = &"right_hand"
 [node name="RightControllerMarker" type="MeshInstance3D" parent="XROrigin3D/RightHand"]
 mesh = SubResource("BoxMesh_controller_marker")
 surface_material_override/0 = SubResource("Material_right_marker")
+
+[node name="RightHandLabel" type="Label3D" parent="XROrigin3D/RightHand"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 0)
+pixel_size = 0.0005
+billboard = 1
+modulate = Color(0, 0, 0, 1)
+text = "RIGHT"
+font_size = 40
+outline_size = 0
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1653355104]
 
