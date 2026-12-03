@@ -42,7 +42,7 @@ If nothing is listening, the app retries the connection once a second.
 
 - Godot 4.7 with the Android export templates installed
 - JDK 17 and the Android SDK, both set in Godot under Editor Settings → Export → Android
-- A Quest 3 with developer mode on, and a USB-C cable
+- A Quest 3 with developer mode on, and a USB cable to the headset's USB-C port (the other end can be USB-A or USB-C)
 - `adb` on your PATH (it is in the Android SDK's `platform-tools`)
 
 The [OpenXR Vendors plugin](https://github.com/GodotVR/godot_openxr_vendors)
